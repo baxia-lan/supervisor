@@ -1,17 +1,13 @@
-"""
-Supervisor process control system — BUILD.bazel added on claude branch.
+"""supervisor Python wheel — migrated from rules/supervisor.mk."""
 
-Migration status: Phase 1 Bazel migration.
-Build type: Python (third-party) — wrapped for use as Bazel dep
-"""
-
-load("@rules_python//python:defs.bzl", "py_library")
+load("//rules/bazel/wheel:wheel.bzl", "sonic_wheel")
 
 package(default_visibility = ["//visibility:public"])
 
-py_library(
-    name = "supervisor",
-    srcs = glob(["**/*.py"], exclude = [".git/**", "**/*_test.py"]),
+sonic_wheel(
+    name = "supervisor_wheel",
+    distribution = "supervisor",
+    version = "4.2.5",
+    summary = "Supervisor process control system for UNIX.",
     visibility = ["//visibility:public"],
 )
-
